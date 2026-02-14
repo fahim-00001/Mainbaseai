@@ -1,0 +1,182 @@
+# V2 Configuration for Enhanced Policy Engine with Hybrid Pattern Support
+# This configuration supports adaptive cap management, surgical pattern integration, and hybrid architecture
+
+# Adaptive Cap Configuration
+adaptive_cap:
+  base_cap: 6
+  max_cap: 7
+  min_cap: 5
+  adjustment_factor: 1.0
+
+# Level4 Guard Configuration
+level4_guard:
+  enable: true
+  conditions:
+    require_low_entropy: true
+    require_bias_domination: true
+    require_positive_momentum: true
+    require_low_volatility: true
+  thresholds:
+    entropy_threshold: 0.4
+    bias_threshold: 0.6
+    momentum_threshold: 0.5
+    volatility_threshold: 0.35
+
+# Hybrid Pattern Configuration
+hybrid_pattern:
+  # Confidence threshold untuk pattern recognition (0.8 = high confidence required)
+  confidence_threshold: 0.8
+  
+  # Conservative cap untuk unknown patterns
+  unknown_pattern_cap: 4
+  
+  # Ultra-conservative cap untuk very low confidence situations
+  ultra_conservative_cap: 3
+  
+  # Pattern similarity threshold untuk matching
+  pattern_similarity_threshold: 0.85
+  
+  # Enable real-time learning (experimental)
+  enable_real_time_learning: false
+  
+  # Risk assessment thresholds
+  risk_thresholds:
+    very_high_confidence: 0.9
+    high_confidence: 0.8
+    medium_confidence: 0.6
+    low_confidence: 0.4
+    
+  # Fallback strategy configuration
+  fallback_strategy:
+    enable_bias_counter: true
+    enable_momentum_follow: true
+    enable_trend_counter: true
+    
+  # Monitoring and alerting
+  monitoring:
+    log_unknown_patterns: true
+    log_low_confidence: true
+    log_fallback_activations: true
+    alert_consecutive_unknown_losses: 3
+    
+# No Skip Mode Configuration (set adaptive_cap values to 999 to enable)
+no_skip_mode:
+  enable: false
+  # When enabled, overrides adaptive_cap with these values:
+  override_cap: 999
+  disable_level4_guard: true
+
+# Regime Detection Configuration
+regime_detection:
+  enable: true
+  lookback_periods: [5, 10, 15]
+  bias_threshold: 0.6
+  volatility_threshold: 0.35
+  momentum_threshold: 0.5
+  
+  # Enhanced regime detection untuk hybrid patterns
+  enhanced_detection:
+    enable: true
+    stability_weight: 0.3
+    momentum_weight: 0.3
+    predictability_weight: 0.4
+
+# Evaluation Configuration
+evaluation:
+  enable_backtesting: true
+  test_data_ratio: 0.2
+  cross_validation_folds: 5
+  performance_metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - skip_rate
+    - confidence_score
+    - pattern_match_rate
+    - unknown_pattern_accuracy
+    - fallback_activation_rate
+  
+  # Hybrid-specific evaluation
+  hybrid_evaluation:
+    enable: true
+    confidence_buckets: [0.0, 0.4, 0.6, 0.8, 0.9, 1.0]
+    risk_assessment_tracking: true
+    pattern_type_analysis: true
+
+# Surgical Pattern Configuration
+surgical_patterns:
+  cache_dir: "./cache"
+  enable_caching: true
+  pattern_file: "surgical_patterns_static.json"
+  
+  # Pattern matching configuration
+  matching:
+    exact_match_weight: 0.8
+    partial_match_weight: 0.6
+    fuzzy_match_weight: 0.4
+    
+  # Critical streak handling
+  critical_streaks:
+    enable: true
+    min_critical_streak: 7
+    max_critical_streak: 15
+    
+# Logging Configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_handler:
+    enable: true
+    filename: "v2_engine.log"
+    max_bytes: 10485760  # 10MB
+    backup_count: 5
+  
+  # Hybrid-specific logging
+  hybrid_logging:
+    log_pattern_analysis: true
+    log_confidence_scores: true
+    log_fallback_decisions: true
+    log_risk_assessments: true
+
+# Performance Optimization
+performance:
+  enable_caching: true
+  cache_size_limit: 10000
+  pattern_cache_ttl: 3600  # 1 hour
+  
+  # Parallel processing (experimental)
+  parallel_processing:
+    enable: false
+    max_workers: 4
+    
+# Data Configuration
+data:
+  input_features:
+    - Current_Streak
+    - Current_Streak_Type
+    - Recent_Big_Count_10
+    - Recent_Small_Count_10
+    - Pattern_Entropy_3
+    - Pattern_Volatility_5
+    - Alternation_Score_4
+    - Predictability_Score
+    - Momentum_Score_5
+    - Chaos_Index
+    
+  # Feature engineering
+  feature_engineering:
+    enable_derived_features: true
+    enable_interaction_features: false
+    enable_polynomial_features: false
+    
+# Model Configuration (for future ML integration)
+model:
+  type: "hybrid_rule_based"
+  
+  # Future ML model configuration
+  ml_integration:
+    enable: false
+    model_type: "ensemble"
+    confidence_calibration: true
+    online_learning: false

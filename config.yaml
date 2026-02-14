@@ -1,0 +1,66 @@
+# V2.0 Adaptive Cap Configuration for Branch Live Prediction
+version: "2.0"
+
+betting_progression:
+  - 1000
+  - 3000
+  - 6000
+  - 16000
+  - 32000
+  - 80000
+  - 160000
+  - 350000
+  - 800000
+  - 1700000
+  - 4000000
+  - 8000000
+  - 18000000
+  - 50000000
+initial_balance: 3150000
+
+# V2 Engine Configuration (matches main datalearning/experiment/v2_config.yaml)
+data_path: "D:/2025/GithubSpace/reinforcement-learning-game-agent-main/data/databaru_from_api.csv"
+cache_dir: "branch"  # Use branch directory for cache
+
+# Regime detection thresholds
+regime_detection:
+  windows: [3, 5, 8, 10]
+  entropy_low: 0.35
+  alternation_low: 0.45
+  volatility_low: 0.35
+  bias_high_10: 7       # Recent_Big_Count_10 or Small >= 7 indicates domination
+  momentum_min_5: 0.4   # Streak momentum lower bound to consider continuation risk
+
+# Adaptive Cap policy - REACTIVATED FOR LEVEL4 GUARD
+adaptive_cap:
+  default_cap: 6        # restored normal cap for proper guard functionality
+  min_cap: 5
+  max_cap: 7
+
+# Level-4 continuation guard (7->8 prevention) - REACTIVATED
+level4_guard:
+  enable: false
+  # All conditions below must be met to block/flip
+  conditions:
+    require_low_entropy: true
+    require_bias_domination: true
+    require_positive_momentum: true
+    require_low_volatility: true
+  actions:
+    primary: "skip"    # skip 1-2 rounds when triggered
+    secondary: "flip"  # if skip cannot be applied in batch eval
+  skip_rounds: 1
+
+# Evaluation defaults (for live prediction)
+evaluation:
+  period_start: null  # No period limits for live prediction
+  period_end: null
+  quiet: false
+
+# Success metrics gates for release
+acceptance_gates:
+  max_consecutive_losses_le: 4  # V2 target: 4 (improved from 7)
+  participation_rate_ge: 0.98   # V2 target: 98%
+  accuracy_drop_vs_baseline_le: 0.02  # no more than 2 pp drop
+  false_block_rate_le: 0.02    # V2 target: 2%
+  p95_prediction_latency_ms_le: 10
